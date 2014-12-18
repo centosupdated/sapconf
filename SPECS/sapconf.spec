@@ -1,6 +1,6 @@
 Name:       sapconf
 Version:    0.97
-Release:    2%{?dist}
+Release:    4%{?dist}
 Summary:    Prepares a RHEL system for running SAP software
 
 Group:      System Environment/Base
@@ -11,7 +11,8 @@ BuildRoot:  %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 BuildArch:  noarch
 
 Patch0:     rhel7-changes.patch
-
+Patch1:     sapconf-activate-sap-netwear-tuned-profile.patch
+Patch2:     sapconf-check-required-glibc-version.patch
 
 Requires:   /bin/bash
 # Require tuned versions that include an SAP profile
@@ -35,6 +36,8 @@ and Upgrade".
 %setup -q
 
 %patch0 -p1 -b .rhel7-changes
+%patch1 -p1 -b .activate-sap-netwear-tuned-profile
+%patch2 -p1 -b .check-required-glibc-version
 
 %build
 
@@ -54,6 +57,13 @@ rm -rf %buildroot
 %doc COPYING README
 
 %changelog
+* Mon Dec 08 2014 Jan Grulich <jgrulich@redhat.com> - 0.97-4
+- Check minimum required glibc version due to bz#1156331
+  Resolves: bz#1173016
+
+* Thu Oct 30 2014 Jan Grulich <jgrulich@redhat.com> - 0.97-3
+- activate SAP NetWeaver tuned profile (#1158409)
+
 * Mon Mar 03 2014 Jan Grulich <jgrulich@redhat.com> - 0.97-2
 - check running chronyd instead of ntp
 - replace RHEL6 with RHEL7
