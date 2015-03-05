@@ -1,7 +1,5 @@
-diff --git a/sapconf b/sapconf
-index b32f341..b73a903 100644
---- a/sapconf
-+++ b/sapconf
+--- a/sapconf	2014-04-17 17:28:04.000000000 +0200
++++ b/sapconf	2014-10-29 11:33:57.555316594 +0100
 @@ -16,7 +16,7 @@
  #
  #---------------------------------------------------------------------------
@@ -10,8 +8,8 @@ index b32f341..b73a903 100644
 +# requires: tuned-profiles-sap
  #
  # options:
- #   -f <file> : uses the given file instead of /etc/sysconfig/sap
-@@ -50,7 +50,7 @@ QUIET=0
+ #   -f <file> : uses the given file instead of /etc/sysconfig/sap (FUTURE USE)
+@@ -51,7 +51,7 @@
  # rec_count counts the number of lines of variable array REC[] that contains recommendations to be put at the end of the $LOGFILE
  rec_count=0
  
@@ -20,7 +18,7 @@ index b32f341..b73a903 100644
  
  #####################################
  #
-@@ -88,7 +88,7 @@ EXEC_SHIELD_REQ=0
+@@ -89,7 +89,7 @@
  
  # Define required RPMs
  # RPMS contains rpms recommended by SAP Note
@@ -29,12 +27,12 @@ index b32f341..b73a903 100644
  # VIRTRPMS is a variable used by function virtrpms and check_rpms. In virtrpms the rpms that are required by SAP on virtual guests will be set in VIRTRPMS, and installed by check_rpms.  Currently vm-dump-metrics is installed on KVM/RHEV based guests. XEN and VMware are not implemented.
  VIRTRPMS=""
  
-@@ -352,7 +352,7 @@ else
- 		fi
+@@ -353,7 +353,7 @@
+                 fi
  
- 		out "Activating tuned '$TUNED_SAP_PROFILE' profile"
--		tuned-adm profile $TUNED_SAP_PROFILE || error "Unable to activate tuned '$TUNED_SAP_RROFILE' profile."  3
-+		tuned-adm profile $TUNED_SAP_PROFILE || error "Unable to activate tuned '$TUNED_SAP_PROFILE' profile."  3
- 	fi # [ $CHECK_ONLY == 0 ]
+                 out "Activating tuned '$TUNED_SAP_PROFILE' profile"
+-                tuned-adm profile $TUNED_SAP_PROFILE || error "Unable to activate tuned '$TUNED_SAP_RROFILE' profile."  3
++                tuned-adm profile $TUNED_SAP_PROFILE || error "Unable to activate tuned '$TUNED_SAP_PROFILE' profile."  3
+         fi # [ $CHECK_ONLY == 0 ]
  fi #[ $ec -eq 0 ]
  }

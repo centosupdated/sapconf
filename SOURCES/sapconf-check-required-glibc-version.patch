@@ -1,5 +1,5 @@
 diff --git a/sapconf b/sapconf
-index 5840b2c..154c27a 100644
+index 5840b2c..97ea301 100644
 --- a/sapconf
 +++ b/sapconf
 @@ -817,6 +817,68 @@ else
@@ -16,8 +16,8 @@ index 5840b2c..154c27a 100644
 +do
 +        REQUIRED_MAJOR_VERSION=2
 +        REQUIRED_MINOR_VERSION=17
-+        REQUIRED_BUILD_VERSION=55
-+        REQUIRED_BUILD_MINOR_VERSION=2
++        REQUIRED_BUILD_VERSION=73
++        REQUIRED_BUILD_MINOR_VERSION=0
 +        ARCHITECTURE=$(echo $GLIBC_PACKAGE | rev | cut -d'.' -f1 | rev)
 +        MAJOR_VERSION=$(echo $GLIBC_PACKAGE | cut -d'-' -f2 | cut -d'.' -f1)
 +        MINOR_VERSION=$(echo $GLIBC_PACKAGE | cut -d'-' -f2 | cut -d'.' -f2)

@@ -1,6 +1,6 @@
 Name:       sapconf
-Version:    0.97
-Release:    4%{?dist}
+Version:    0.98
+Release:    6%{?dist}
 Summary:    Prepares a RHEL system for running SAP software
 
 Group:      System Environment/Base
@@ -10,9 +10,13 @@ Source0:    %{name}-%{version}.tar.bz2
 BuildRoot:  %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 BuildArch:  noarch
 
-Patch0:     rhel7-changes.patch
-Patch1:     sapconf-activate-sap-netwear-tuned-profile.patch
-Patch2:     sapconf-check-required-glibc-version.patch
+Patch0:     sapconf-add-info-about-kvm-to-manpage.patch
+Patch1:     sapconf-use-systemct-instead-service-and-chkconfig.patch
+Patch2:     sapconf-supress-spamming-output-when-disabling-firewalld.patch
+Patch3:     sapconf-add-missing-quotes-to-prevent-error-message.patch
+Patch4:     sapconf-activate-sap-netwear-tuned-profile.patch
+Patch5:     sapconf-check-required-glibc-version.patch
+Patch6:     sapconf-incorrect-vm-max-map-count.patch
 
 Requires:   /bin/bash
 # Require tuned versions that include an SAP profile
@@ -23,21 +27,26 @@ Requires:   tuned > 2.2.2
 # RHEL 6
 Requires:   tuned >= 0.2.19-13
 %endif
+Requires:   tuned-profiles-sap
 Requires:   uuidd
 Requires:   dmidecode
 
 %description
 This package contains a script that checks and/or modifies a RHEL base
 install according to SAP requirements, e.g. kernel parameters, packages etc.,
-as documented in SAP Note 1496410 "Red Hat Enterprise Linux 6.x: Installation
+as documented in SAP Note 2002167 " Red Hat Enterprise Linux 7.x: Installation
 and Upgrade".
 
 %prep
 %setup -q
 
-%patch0 -p1 -b .rhel7-changes
-%patch1 -p1 -b .activate-sap-netwear-tuned-profile
-%patch2 -p1 -b .check-required-glibc-version
+%patch0 -p1 -b .add-info-about-kvm-to-manpage
+%patch1 -p1 -b .use-systemct-instead-service-and-chkconfig
+%patch2 -p1 -b .supress-spamming-output-when-disabling-firewalld
+%patch3 -p1 -b .add-missing-quotes-to-prevent-error-message
+%patch4 -p1 -b .activate-sap-netwear-tuned-profile
+%patch5 -p1 -b check-required-glibc-version
+%patch6 -p1 -b incorrect-vm-max-map-count
 
 %build
 
@@ -53,16 +62,40 @@ rm -rf %buildroot
 %files
 %defattr(-,root,root,-)
 %{_bindir}/sapconf
+%{_mandir}/man8/sapconf.8.gz
 
 %doc COPYING README
 
 %changelog
-* Mon Dec 08 2014 Jan Grulich <jgrulich@redhat.com> - 0.97-4
+* Mon Dec 08 2014 Jan Grulich <jgrulich@redhat.com> - 0.98-6
 - Check minimum required glibc version due to bz#1156331
-  Resolves: bz#1173016
+  Resolves: bz#1170630
+- Set correct vm.max_map_count value
+  Resolves: bz#1168541
+  
+* Thu Nov 06 2014 Jan Grulich <jgrulich@redhat.com> - 0.98-5
+- add missing tuned-profiles-sap dependency
+  resolves: bz##1158409
 
-* Thu Oct 30 2014 Jan Grulich <jgrulich@redhat.com> - 0.97-3
+* Thu Oct 30 2014 Jan Grulich <jgrulich@redhat.com> - 0.98-4
 - activate SAP NetWeaver tuned profile (#1158409)
+  split patches
+
+* Fri Oct 03 2014 Jan Grulich <jgrulich@redhat.com> - 0.98-3
+- prevent from an error from /usr/bin/host when ip address is empty (#1123920)
+
+* Mon Sep 29 2014 Jan Grulich <jgrulich@redhat.com> - 0.98-2
+- pickup fixes from git
+- mention KVM in manpage (#1077498)
+- prevent from an error message when invalid hostname is set (#1123920)
+
+* Thu Jul 17 2014 Jan Grulich <jgrulich@redhat.com> - 0.98-1
+- add Man-Page (#1071933)
+- correctly detect VMware virtual guest (#1071939)
+- do not write to /etc/security/limits.conf directly (#1071942)
+- correctly edit /etc/hosts (#1071928, #1083932)
+- use a better way how to restore permissions for /etc/hosts (bz#1083932)
+- updated SAP Note (#1077502)
 
 * Mon Mar 03 2014 Jan Grulich <jgrulich@redhat.com> - 0.97-2
 - check running chronyd instead of ntp
