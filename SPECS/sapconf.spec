@@ -1,6 +1,6 @@
 Name:       sapconf
 Version:    0.98
-Release:    6%{?dist}
+Release:    7%{?dist}
 Summary:    Prepares a RHEL system for running SAP software
 
 Group:      System Environment/Base
@@ -17,6 +17,11 @@ Patch3:     sapconf-add-missing-quotes-to-prevent-error-message.patch
 Patch4:     sapconf-activate-sap-netwear-tuned-profile.patch
 Patch5:     sapconf-check-required-glibc-version.patch
 Patch6:     sapconf-incorrect-vm-max-map-count.patch
+Patch7:     sapconf-do-not-wait-for-input-from-keyboard-and-read-from-file.patch
+Patch8:     sapconf-add-infomation-about-sapconf-version.patch
+Patch9:     sapconf-remove-unnecessary-installed-package-groups.patch
+Patch10:    sapconf-check-whether-99-sap-limits.conf-file-exists-to-prevent-error.patch
+Patch11:    sapconf-add-force-mode.patch
 
 Requires:   /bin/bash
 # Require tuned versions that include an SAP profile
@@ -30,6 +35,7 @@ Requires:   tuned >= 0.2.19-13
 Requires:   tuned-profiles-sap
 Requires:   uuidd
 Requires:   dmidecode
+Requires:   yum-utils
 
 %description
 This package contains a script that checks and/or modifies a RHEL base
@@ -45,8 +51,13 @@ and Upgrade".
 %patch2 -p1 -b .supress-spamming-output-when-disabling-firewalld
 %patch3 -p1 -b .add-missing-quotes-to-prevent-error-message
 %patch4 -p1 -b .activate-sap-netwear-tuned-profile
-%patch5 -p1 -b check-required-glibc-version
-%patch6 -p1 -b incorrect-vm-max-map-count
+%patch5 -p1 -b .check-required-glibc-version
+%patch6 -p1 -b .incorrect-vm-max-map-count
+%patch7 -p1 -b .do-not-wait-for-input-from-keyboard-and-read-from-file
+%patch8 -p1 -b .add-infomation-about-sapconf-version
+%patch9 -p1 -b .remove-unnecessary-installed-package-groups
+%patch10 -p1 -b .check-whether-99-sap-limits.conf-file-exists-to-prevent-error
+%patch11 -p1 -b .add-force-mode
 
 %build
 
@@ -67,6 +78,20 @@ rm -rf %buildroot
 %doc COPYING README
 
 %changelog
+* Mon May 18 2015 Jan Grulich <jgrulich@redhat.com> - 0.98-7
+- Do not wait for input from keyboard and read from file instead
+  Resolves: bz#1188233
+- Add information about sapconf version
+  Resolves: bz#1205269
+- Remove unnecessary installed package groups
+  Resolves: bz#1193983
+- Check whether 99-sap-limits.conf file exists to prevent an error
+  Resolves: bz#1205229
+- Add force mode
+  Resolves: bz#1205691
+- Add yum-utils as dependency
+  Resolves: bz#1220471
+
 * Mon Dec 08 2014 Jan Grulich <jgrulich@redhat.com> - 0.98-6
 - Check minimum required glibc version due to bz#1156331
   Resolves: bz#1170630
