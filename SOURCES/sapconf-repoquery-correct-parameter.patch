@@ -1,0 +1,12 @@
+diff -up sapconf-0.98/sapconf.than sapconf-0.98/sapconf
+--- sapconf-0.98/sapconf.than	2015-09-22 11:07:41.911392600 +0200
++++ sapconf-0.98/sapconf	2015-09-22 11:08:02.777264895 +0200
+@@ -728,7 +728,7 @@ if [ $CHECK_ONLY == 0 ]; then
+         if [ "$(echo $gp | cut -c 1)" == "@" ]; then
+                 # rpm groups
+                 gi=0
+-                for r in $(repoquery --plugin -g --grouppkgs=default -l $(echo $gp| cut -c2-)); do
++                for r in $(repoquery --plugin -g --grouppkgs=mandatory -l $(echo $gp| cut -c2-)); do
+                         rpm -q $r > /dev/null 2>&1
+                         rc=$?
+                         gi=$(( $rc + $gi ))

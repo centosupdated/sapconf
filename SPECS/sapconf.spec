@@ -1,6 +1,6 @@
 Name:       sapconf
 Version:    0.98
-Release:    7%{?dist}
+Release:    9%{?dist}
 Summary:    Prepares a RHEL system for running SAP software
 
 Group:      System Environment/Base
@@ -22,6 +22,9 @@ Patch8:     sapconf-add-infomation-about-sapconf-version.patch
 Patch9:     sapconf-remove-unnecessary-installed-package-groups.patch
 Patch10:    sapconf-check-whether-99-sap-limits.conf-file-exists-to-prevent-error.patch
 Patch11:    sapconf-add-force-mode.patch
+Patch12:    sapconf-check-ntp-bz#1228550.patch
+Patch13:    sapconf-repoquery-correct-parameter.patch
+Patch14:    sapconf.dmidecode-deps.patch
 
 Requires:   /bin/bash
 # Require tuned versions that include an SAP profile
@@ -34,7 +37,9 @@ Requires:   tuned >= 0.2.19-13
 %endif
 Requires:   tuned-profiles-sap
 Requires:   uuidd
+%ifarch %{ix86} x86_64 ia64 aarch64
 Requires:   dmidecode
+%endif
 Requires:   yum-utils
 
 %description
@@ -58,7 +63,10 @@ and Upgrade".
 %patch9 -p1 -b .remove-unnecessary-installed-package-groups
 %patch10 -p1 -b .check-whether-99-sap-limits.conf-file-exists-to-prevent-error
 %patch11 -p1 -b .add-force-mode
-
+%patch12 -p1 -b .check-ntp-bz#1228550.patch
+%patch13 -p1 -b .repoquery-correct-parameter
+%patch14 -p1 -b .dmidecode-deps
+ 
 %build
 
 
@@ -78,6 +86,16 @@ rm -rf %buildroot
 %doc COPYING README
 
 %changelog
+* Tue Sep 20 2016 Than Ngo <than@redhat.com> - 0.98-9
+- fix depends on dmidecode on s390x/ppc64 
+  Resolves: bz#1377766
+
+* Fri Apr 08 2016 Than Ngo <than@redhat.com> - 0.98-8
+- consider ntp configured via ntp package
+  Resolves: bz#1228550
+- add correct parameter for repoquery
+  Resolves: bz#1235608
+
 * Mon May 18 2015 Jan Grulich <jgrulich@redhat.com> - 0.98-7
 - Do not wait for input from keyboard and read from file instead
   Resolves: bz#1188233
