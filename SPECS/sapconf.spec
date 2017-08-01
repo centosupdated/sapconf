@@ -1,6 +1,6 @@
 Name:       sapconf
 Version:    0.98
-Release:    9%{?dist}
+Release:    11%{?dist}
 Summary:    Prepares a RHEL system for running SAP software
 
 Group:      System Environment/Base
@@ -25,6 +25,8 @@ Patch11:    sapconf-add-force-mode.patch
 Patch12:    sapconf-check-ntp-bz#1228550.patch
 Patch13:    sapconf-repoquery-correct-parameter.patch
 Patch14:    sapconf.dmidecode-deps.patch
+Patch15:    sapconf-shmall-shmmax.patch
+Patch16:    sapconf.incorrect-check-hostname-13-chars
 
 Requires:   /bin/bash
 # Require tuned versions that include an SAP profile
@@ -66,6 +68,8 @@ and Upgrade".
 %patch12 -p1 -b .check-ntp-bz#1228550.patch
 %patch13 -p1 -b .repoquery-correct-parameter
 %patch14 -p1 -b .dmidecode-deps
+%patch15 -p1 -b .shmall-shmmax
+%patch16 -p1 -b .incorrect-check-hostname-13-chars
  
 %build
 
@@ -86,6 +90,14 @@ rm -rf %buildroot
 %doc COPYING README
 
 %changelog
+* Thu Mar 16 2017 Than Ngo <than@redhat.com> - 0.98-11
+- sapconf fails on hostnames with exactly 13 characters
+  Resolves: bz#1432572
+
+* Fri Nov 11 2016 Than Ngo <than@redhat.com> - 0.98-10
+- sapconf cannot go with default values kernel.shmall and kernel.shmmax
+  Resolves: bz#1391881
+
 * Tue Sep 20 2016 Than Ngo <than@redhat.com> - 0.98-9
 - fix depends on dmidecode on s390x/ppc64 
   Resolves: bz#1377766
