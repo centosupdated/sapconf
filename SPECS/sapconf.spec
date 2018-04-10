@@ -1,6 +1,6 @@
 Name:       sapconf
 Version:    0.98
-Release:    11%{?dist}
+Release:    15%{?dist}
 Summary:    Prepares a RHEL system for running SAP software
 
 Group:      System Environment/Base
@@ -27,6 +27,9 @@ Patch13:    sapconf-repoquery-correct-parameter.patch
 Patch14:    sapconf.dmidecode-deps.patch
 Patch15:    sapconf-shmall-shmmax.patch
 Patch16:    sapconf.incorrect-check-hostname-13-chars
+Patch17:    sapconf-identify-eus-sap-channel
+Patch18:    sapconf-check-resource-limit
+Patch19:    sapconf-identify-e4s-sap-channel.patch
 
 Requires:   /bin/bash
 # Require tuned versions that include an SAP profile
@@ -43,6 +46,8 @@ Requires:   uuidd
 Requires:   dmidecode
 %endif
 Requires:   yum-utils
+Requires:   bc
+Requires:   bind-utils
 
 %description
 This package contains a script that checks and/or modifies a RHEL base
@@ -70,7 +75,10 @@ and Upgrade".
 %patch14 -p1 -b .dmidecode-deps
 %patch15 -p1 -b .shmall-shmmax
 %patch16 -p1 -b .incorrect-check-hostname-13-chars
- 
+%patch17 -p1 -b .sapconf-identify-eus-sap-channel
+%patch18 -p1 -b .sapconf-check-resource-limit
+%patch19 -p1 -b .identify-e4s-sap-channel
+
 %build
 
 
@@ -90,6 +98,23 @@ rm -rf %buildroot
 %doc COPYING README
 
 %changelog
+* Mon Nov 06 2017 Than Ngo <than@redhat.com> - 0.98-15
+- Resolves: bz#1509921 - sapconf does not identify E4S SAP channel as a SAP channel 
+
+* Mon Nov 06 2017 Than Ngo <than@redhat.com> - 0.98-14
+- Resolves: bz#1509913, add missing dependency for bind-utils
+
+* Wed Sep 27 2017 Than Ngo <than@redhat.com> - 0.98-13
+- add requirement on bc for sapconf
+  Resolves: bz#1496184
+
+* Mon Sep 11 2017 Than Ngo <than@redhat.com> - 0.98-12
+- sapconf does not identify EUS SAP channel a s a SAP channel
+  Resolves: bz#1470563
+
+- sapconf does not check if limits are set before adding it's own entires
+  Resolves: bz#1474024
+
 * Thu Mar 16 2017 Than Ngo <than@redhat.com> - 0.98-11
 - sapconf fails on hostnames with exactly 13 characters
   Resolves: bz#1432572
