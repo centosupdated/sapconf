@@ -1,35 +1,17 @@
 Name:       sapconf
-Version:    0.98
-Release:    15%{?dist}
+Version:    0.99
+Release:    4%{?dist}
 Summary:    Prepares a RHEL system for running SAP software
 
 Group:      System Environment/Base
 License:    GPLv2+
 URL:        http://redhat.com/sap
-Source0:    %{name}-%{version}.tar.bz2
-BuildRoot:  %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
+Source0:    %{name}-%{version}.tar.xz
+Patch0:     sapconf-0.99-#1670494-dnf-repoquery-issue.patch
+Patch1:     sapconf-0.99-#1701314-function-check_rhn-does-not-cath-major-release-number.patch
+Patch2:     sapconf-0.99-#11701246-function-check_links.patch
+Patch3:     sapconf-0.99-usage-exit-state.patch
 BuildArch:  noarch
-
-Patch0:     sapconf-add-info-about-kvm-to-manpage.patch
-Patch1:     sapconf-use-systemct-instead-service-and-chkconfig.patch
-Patch2:     sapconf-supress-spamming-output-when-disabling-firewalld.patch
-Patch3:     sapconf-add-missing-quotes-to-prevent-error-message.patch
-Patch4:     sapconf-activate-sap-netwear-tuned-profile.patch
-Patch5:     sapconf-check-required-glibc-version.patch
-Patch6:     sapconf-incorrect-vm-max-map-count.patch
-Patch7:     sapconf-do-not-wait-for-input-from-keyboard-and-read-from-file.patch
-Patch8:     sapconf-add-infomation-about-sapconf-version.patch
-Patch9:     sapconf-remove-unnecessary-installed-package-groups.patch
-Patch10:    sapconf-check-whether-99-sap-limits.conf-file-exists-to-prevent-error.patch
-Patch11:    sapconf-add-force-mode.patch
-Patch12:    sapconf-check-ntp-bz#1228550.patch
-Patch13:    sapconf-repoquery-correct-parameter.patch
-Patch14:    sapconf.dmidecode-deps.patch
-Patch15:    sapconf-shmall-shmmax.patch
-Patch16:    sapconf.incorrect-check-hostname-13-chars
-Patch17:    sapconf-identify-eus-sap-channel
-Patch18:    sapconf-check-resource-limit
-Patch19:    sapconf-identify-e4s-sap-channel.patch
 
 Requires:   /bin/bash
 # Require tuned versions that include an SAP profile
@@ -48,36 +30,22 @@ Requires:   dmidecode
 Requires:   yum-utils
 Requires:   bc
 Requires:   bind-utils
+# sapconf has been obsoleted. We want to get rid of it from rhel8
+# in favor of rhel-system-roles-sap package. Marking it deprecated 
+Provides:  deprecated()
 
 %description
 This package contains a script that checks and/or modifies a RHEL base
 install according to SAP requirements, e.g. kernel parameters, packages etc.,
-as documented in SAP Note 2002167 " Red Hat Enterprise Linux 7.x: Installation
+as documented in SAP Note 2002167 " Red Hat Enterprise Linux 8.x: Installation
 and Upgrade".
 
 %prep
 %setup -q
-
-%patch0 -p1 -b .add-info-about-kvm-to-manpage
-%patch1 -p1 -b .use-systemct-instead-service-and-chkconfig
-%patch2 -p1 -b .supress-spamming-output-when-disabling-firewalld
-%patch3 -p1 -b .add-missing-quotes-to-prevent-error-message
-%patch4 -p1 -b .activate-sap-netwear-tuned-profile
-%patch5 -p1 -b .check-required-glibc-version
-%patch6 -p1 -b .incorrect-vm-max-map-count
-%patch7 -p1 -b .do-not-wait-for-input-from-keyboard-and-read-from-file
-%patch8 -p1 -b .add-infomation-about-sapconf-version
-%patch9 -p1 -b .remove-unnecessary-installed-package-groups
-%patch10 -p1 -b .check-whether-99-sap-limits.conf-file-exists-to-prevent-error
-%patch11 -p1 -b .add-force-mode
-%patch12 -p1 -b .check-ntp-bz#1228550.patch
-%patch13 -p1 -b .repoquery-correct-parameter
-%patch14 -p1 -b .dmidecode-deps
-%patch15 -p1 -b .shmall-shmmax
-%patch16 -p1 -b .incorrect-check-hostname-13-chars
-%patch17 -p1 -b .sapconf-identify-eus-sap-channel
-%patch18 -p1 -b .sapconf-check-resource-limit
-%patch19 -p1 -b .identify-e4s-sap-channel
+%patch0 -p1 -b .#1670494-dnf-repoquery-issue
+%patch1 -p1 -b .#1701314-function-check_rhn-does-not-cath-major-release-number
+%patch2 -p1 -b .#11701246-function-check_links
+%patch3 -p1 -b .usage-exit-state
 
 %build
 
@@ -98,6 +66,21 @@ rm -rf %buildroot
 %doc COPYING README
 
 %changelog
+* Thu Aug 06 2020 Than Ngo <than@redhat.com> - 0.99-4
+- Resolves: #1866422, mark sapconf deprecated
+
+* Thu May 23 2019 Than Ngo <than@redhat.com> - 0.99-3
+- Related: #1681546, fix return value in function usage 
+
+* Thu May 23 2019 Than Ngo <than@redhat.com> - 0.99-2
+- Resolves: #1681546, add gating on dist-git tests
+
+* Tue May 21 2019 Than Ngo <than@redhat.com> - 0.99-1
+- Resolves: #1701246, disable check_links()
+- Resolves: #1670494, workaround for dnf repoquery issues
+- Resolves: #1701314, function check_rhn() does not catch major release number
+- merged patches and released 0.99
+
 * Mon Nov 06 2017 Than Ngo <than@redhat.com> - 0.98-15
 - Resolves: bz#1509921 - sapconf does not identify E4S SAP channel as a SAP channel 
 
