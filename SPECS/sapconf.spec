@@ -1,6 +1,6 @@
 Name:       sapconf
 Version:    0.98
-Release:    15%{?dist}
+Release:    16%{?dist}
 Summary:    Prepares a RHEL system for running SAP software
 
 Group:      System Environment/Base
@@ -30,6 +30,7 @@ Patch16:    sapconf.incorrect-check-hostname-13-chars
 Patch17:    sapconf-identify-eus-sap-channel
 Patch18:    sapconf-check-resource-limit
 Patch19:    sapconf-identify-e4s-sap-channel.patch
+Patch20:    sapconf-set-nofile-to-65536.patch
 
 Requires:   /bin/bash
 # Require tuned versions that include an SAP profile
@@ -78,6 +79,7 @@ and Upgrade".
 %patch17 -p1 -b .sapconf-identify-eus-sap-channel
 %patch18 -p1 -b .sapconf-check-resource-limit
 %patch19 -p1 -b .identify-e4s-sap-channel
+%patch20 -p1 -b .set-nofile-to-65536
 
 %build
 
@@ -98,6 +100,9 @@ rm -rf %buildroot
 %doc COPYING README
 
 %changelog
+* Thu Oct 01 2020 Than Ngo <than@redhat.com> - 0.98-16
+- Resolves: #1870062, set nofile to 65536
+
 * Mon Nov 06 2017 Than Ngo <than@redhat.com> - 0.98-15
 - Resolves: bz#1509921 - sapconf does not identify E4S SAP channel as a SAP channel 
 

@@ -1,0 +1,23 @@
+diff -up sapconf-0.98/sapconf.set-nofile-to-65536 sapconf-0.98/sapconf
+--- sapconf-0.98/sapconf.set-nofile-to-65536	2020-10-01 16:47:53.757587708 +0200
++++ sapconf-0.98/sapconf	2020-10-01 16:49:20.577017174 +0200
+@@ -381,7 +381,7 @@ fi #[ $ec -eq 0 ]
+ #             item, string
+ #             value, int
+ #
+-# example: update_limits_conf @sapsys hard nofile 32800
++# example: update_limits_conf @sapsys hard nofile 65536
+ #
+ # sets process limits
+ function update_limits_conf() {
+@@ -1001,8 +1001,8 @@ check_links
+ check_chronyd
+ check_env
+ for g in $SAPGROUPLIST; do
+-  update_limits_conf @$g hard nofile 32800
+-  update_limits_conf @$g soft nofile 32800
++  update_limits_conf @$g hard nofile 65536
++  update_limits_conf @$g soft nofile 65536
+ done
+ check_glibc
+ 
